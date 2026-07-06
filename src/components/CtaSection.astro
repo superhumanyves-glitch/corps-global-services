@@ -48,6 +48,9 @@ const {
     flex-wrap: wrap;
     gap: var(--ruimte-s);
   }
+  @media (max-width: 30rem) {
+    .cta-sectie__knoppen .knop { width: 100%; }
+  }
   @media (min-width: 48rem) {
     .cta-sectie__binnen { grid-template-columns: 1.4fr 1fr; }
     .cta-sectie__knoppen { justify-content: flex-end; }

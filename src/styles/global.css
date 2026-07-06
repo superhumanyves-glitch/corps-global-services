@@ -198,6 +198,10 @@ ul { padding-left: 1.2rem; }
   text-align: center;
   padding: var(--ruimte-m);
 }
+/* Op mobiel mogen (placeholder-)foto's het scherm niet domineren */
+@media (max-width: 48rem) {
+  .foto-placeholder { max-height: 13rem; }
+}
 
 /* ---- Formulieren ------------------------------------------------------------ */
 .formulier {

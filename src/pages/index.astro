@@ -143,6 +143,9 @@ import { pad } from '../paden';
     gap: var(--ruimte-s);
     margin-top: var(--ruimte-l);
   }
+  @media (max-width: 30rem) {
+    .hero__knoppen .knop { width: 100%; }
+  }
   .hero__vertrouwen {
     display: flex;
     flex-wrap: wrap;
@@ -155,10 +158,11 @@ import { pad } from '../paden';
     color: var(--kleur-licht-zacht);
   }
   .hero__vertrouwen strong { color: var(--kleur-licht); }
-  .hero__foto { max-width: 26rem; width: 100%; }
+  /* Op mobiel geen hero-foto: bezoeker ziet belofte + CTA + diensten direct */
+  .hero__foto { display: none; max-width: 26rem; width: 100%; }
   @media (min-width: 56rem) {
     .hero__binnen { grid-template-columns: 1.3fr 1fr; }
-    .hero__foto { justify-self: end; }
+    .hero__foto { display: block; justify-self: end; }
   }
 
   .sectie-kop--midden { text-align: center; }

@@ -67,8 +67,9 @@ import { overOns, cijfers } from '../content';
 
   .cijfers {
     display: grid;
-    gap: var(--ruimte-l);
-    grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+    gap: var(--ruimte-l) var(--ruimte-m);
+    /* 2×2 op mobiel, 4 naast elkaar op desktop */
+    grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr));
     margin: 0;
   }
   .cijfer { display: grid; }

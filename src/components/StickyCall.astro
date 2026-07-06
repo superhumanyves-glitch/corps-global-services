@@ -2,16 +2,33 @@
 /**
  * Sticky actiebalk onderaan het scherm — alleen zichtbaar op mobiel.
  * Bellen en offerte aanvragen zijn zo altijd binnen duimbereik.
+ * De tweede knop past zich aan de pagina aan:
+ * - op /contact: alleen de belknop (offerteformulier staat al op de pagina)
+ * - op /werken-bij: "Solliciteer direct" (springt naar het formulier)
+ * - overal anders: "Vraag een offerte aan"
  */
 import { bedrijf, labels } from '../content';
 import { pad } from '../paden';
+
+const basis = import.meta.env.BASE_URL.replace(/\/$/, '');
+const zonderBasis = Astro.url.pathname.startsWith(basis)
+  ? Astro.url.pathname.slice(basis.length)
+  : Astro.url.pathname;
+const huidigPad = zonderBasis.replace(/\/$/, '') || '/';
+
+const opContact = huidigPad === '/contact';
+const opWerkenBij = huidigPad === '/werken-bij';
 ---
 
 <div class="sticky-bel" role="region" aria-label="Snel contact">
   <a class="knop knop--primair" href={`tel:${bedrijf.telefoonLink}`}>
     {labels.belDirect}
   </a>
-  <a class="knop knop--omlijnd" href={pad('/contact')}>{labels.offerteAanvragen}</a>
+  {!opContact && (
+    opWerkenBij
+      ? <a class="knop knop--omlijnd" href="#solliciteren">Solliciteer direct</a>
+      : <a class="knop knop--omlijnd" href={pad('/contact')}>{labels.offerteAanvragen}</a>
+  )}
 </div>
 
 <style>

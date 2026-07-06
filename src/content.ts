@@ -619,7 +619,7 @@ export const contact = {
     diplomaJa: 'Ja',
     diplomaNee: 'Nee (of bijna)',
     beschikbaarheid: 'Beschikbaarheid',
-    beschikbaarheidPlaceholder: 'Bijv. fulltime, weekenden, nachten…',
+    beschikbaarheidPlaceholder: 'Bijv. fulltime of weekenden',
     verstuur: 'Verstuur sollicitatie',
     succes: 'Bedankt voor je sollicitatie! We bellen je binnen 2 werkdagen.',
     fout: 'Versturen lukte niet. Bel ons gerust direct, of mail naar',
