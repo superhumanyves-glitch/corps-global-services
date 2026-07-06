@@ -188,7 +188,15 @@ import { pad } from '../paden';
   .usps {
     display: grid;
     gap: var(--ruimte-l);
-    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    /* 4 USP's: 1 kolom mobiel, 2×2 op tablet, 4 naast elkaar op desktop —
+       nooit een wees op een eigen rij */
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 34rem) {
+    .usps { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 64rem) {
+    .usps { grid-template-columns: repeat(4, 1fr); }
   }
   .usp h3 {
     font-size: var(--tekst-l);

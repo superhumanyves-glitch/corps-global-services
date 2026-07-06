@@ -207,4 +207,9 @@ const huidigPad = zonderBasis.replace(/\/$/, '') || '/';
     .hoofdnav, .site-header__bel { display: none; }
     .hamburger { display: inline-flex; }
   }
+  /* Op desktop nooit het mobiele menu tonen — ook niet als het open stond
+     toen het venster nog smal was */
+  @media (min-width: 75.01rem) {
+    .mobiel-menu { display: none; }
+  }
 </style>

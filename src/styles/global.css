@@ -16,6 +16,12 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Ankerdoelen (#offerte, #solliciteren, …) niet achter de sticky header laten
+   verdwijnen bij het springen */
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
 body {
   font-family: var(--font-body);
   font-weight: var(--font-body-gewicht);
