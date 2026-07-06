@@ -100,12 +100,13 @@ const huidigPad = zonderBasis.replace(/\/$/, '') || '/';
   .logo {
     display: flex;
     align-items: center;
+    flex-shrink: 0; /* logo mag nooit krimpen of onder het menu schuiven */
     gap: 0.6rem;
     text-decoration: none;
     font-family: var(--font-display);
     font-stretch: var(--font-display-stretch);
     font-weight: var(--font-display-gewicht);
-    font-size: 1.05rem;
+    font-size: 0.95rem;
     letter-spacing: 0.02em;
     text-transform: uppercase;
   }
@@ -117,10 +118,11 @@ const huidigPad = zonderBasis.replace(/\/$/, '') || '/';
     .hamburger [data-menu-label] { display: none; }
     .hamburger { padding: 0.5rem 0.85rem; }
   }
-  .hoofdnav { margin-left: auto; }
+  /* min. 1.5rem lucht tussen logo en menu, ook als het krap wordt */
+  .hoofdnav { margin-left: auto; padding-left: 1.5rem; }
   .hoofdnav ul {
     display: flex;
-    gap: clamp(0.25rem, 1vw, 1rem);
+    gap: clamp(0.1rem, 0.6vw, 0.75rem);
     list-style: none;
     padding: 0;
   }
@@ -128,7 +130,7 @@ const huidigPad = zonderBasis.replace(/\/$/, '') || '/';
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding: 0.4rem 0.65rem;
+    padding: 0.4rem 0.5rem;
     white-space: nowrap;
     text-decoration: none;
     font-size: var(--tekst-s);
@@ -142,7 +144,11 @@ const huidigPad = zonderBasis.replace(/\/$/, '') || '/';
     color: var(--kleur-licht);
     border-bottom-color: var(--kleur-accent);
   }
-  .site-header__bel { white-space: nowrap; }
+  .site-header__bel {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding-inline: 1rem;
+  }
 
   .hamburger {
     display: none;
