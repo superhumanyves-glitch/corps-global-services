@@ -1,0 +1,71 @@
+---
+/**
+ * Offerteformulier (max 5 verplichte velden + optionele toelichting).
+ * Werkt nu via mailto/console; endpoint aansluiten = formulierEndpoint
+ * invullen in content.ts.
+ */
+import { bedrijf, contact, diensten, labels } from '../content';
+const f = contact.formulier;
+
+interface Props {
+  /** Uniek id als het formulier vaker op een pagina staat */
+  id?: string;
+}
+const { id = 'offerte-formulier' } = Astro.props;
+---
+
+<form class="formulier formulier--twee-kolommen" id={id} novalidate={false}>
+  <div class="veld">
+    <label for={`${id}-naam`}>{f.naam}</label>
+    <input id={`${id}-naam`} name="naam" type="text" autocomplete="name" required />
+  </div>
+  <div class="veld">
+    <label for={`${id}-bedrijf`}>{f.bedrijf}</label>
+    <input id={`${id}-bedrijf`} name="bedrijf" type="text" autocomplete="organization" required />
+  </div>
+  <div class="veld">
+    <label for={`${id}-telefoon`}>{f.telefoon}</label>
+    <input id={`${id}-telefoon`} name="telefoon" type="tel" autocomplete="tel" required />
+  </div>
+  <div class="veld">
+    <label for={`${id}-email`}>{f.email}</label>
+    <input id={`${id}-email`} name="email" type="email" autocomplete="email" required />
+  </div>
+  <div class="veld veld--breed">
+    <label for={`${id}-dienst`}>{f.dienst}</label>
+    <select id={`${id}-dienst`} name="dienst" required>
+      <option value="" disabled selected>{f.dienstPlaceholder}</option>
+      {diensten.map((d) => (
+        <option value={d.naam}>{d.naam}</option>
+      ))}
+      <option value="Detachering / beveiligers inhuren">Detachering / beveiligers inhuren</option>
+      <option value="Anders">{f.dienstOverig}</option>
+    </select>
+  </div>
+  <div class="veld veld--breed">
+    <label for={`${id}-toelichting`}>{f.toelichting}</label>
+    <textarea id={`${id}-toelichting`} name="toelichting" placeholder={f.toelichtingPlaceholder}></textarea>
+  </div>
+
+  <p class="formulier-melding formulier-melding--succes" role="status">{f.succes}</p>
+  <p class="formulier-melding formulier-melding--fout" role="alert">
+    {f.fout} <a href={`mailto:${bedrijf.email}`}>{bedrijf.email}</a>.
+  </p>
+
+  <div class="formulier-voet">
+    <button class="knop knop--primair" type="submit">{f.verstuur}</button>
+    <span class="formulier-belofte">✓ {bedrijf.reactieBelofte}</span>
+  </div>
+</form>
+
+<script>
+  import { koppelFormulier } from '../scripts/forms';
+  import { bedrijf } from '../content';
+  document.querySelectorAll<HTMLFormElement>('form[id^="offerte-formulier"]').forEach((form) => {
+    koppelFormulier(form.id, {
+      onderwerp: 'Offerteaanvraag via website',
+      email: bedrijf.email,
+      endpoint: bedrijf.formulierEndpoint,
+    });
+  });
+</script>

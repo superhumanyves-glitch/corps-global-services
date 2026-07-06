@@ -1,0 +1,35 @@
+# Publiceert de site automatisch naar GitHub Pages bij elke push naar main.
+# Bouwt met DEMO_PAGES=1: subpad-URL's + noindex (demo-modus).
+name: Deploy naar GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code ophalen
+        uses: actions/checkout@v4
+      - name: Site bouwen
+        uses: withastro/action@v3
+        env:
+          DEMO_PAGES: '1'
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publiceren naar GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

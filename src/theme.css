@@ -1,0 +1,113 @@
+/* =============================================================================
+   THEME.CSS — ALLE DESIGN TOKENS (kleuren, fonts, radii, spacing)
+   =============================================================================
+
+   Her-thema'en van de site = alleen dit bestand aanpassen.
+   De rest van de CSS gebruikt uitsluitend deze variabelen.
+
+   Huidige richting: "kalm gezag" — nachtblauw/antraciet op warm off-white,
+   met een amber/messing accent (geïnspireerd op de reflectiestrepen van een
+   veiligheidsvest). Signatuur-element: de dubbele "reflectiestreep".
+   ========================================================================== */
+
+/* ---- ZELF GEHOSTE FONTS (2 bestanden, variable, latin-subset) ------------ */
+@font-face {
+  font-family: 'Archivo Var';
+  src: url('./fonts/archivo-var.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-stretch: 62.5% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Public Sans Var';
+  src: url('./fonts/public-sans-var.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---- KLEUREN ----------------------------------------------------------- */
+  /* Donkere basis (hero, footer, donkere secties) */
+  --kleur-nacht: #13232f;        /* antraciet-nachtblauw */
+  --kleur-nacht-diep: #0c1820;   /* nog donkerder, voor footer/gradiënt */
+  --kleur-nacht-vlak: #1d3140;   /* kaarten/vlakken óp de donkere basis */
+
+  /* Lichte basis (pagina-achtergrond en tekst daarop) */
+  --kleur-papier: #f7f5f0;       /* warm off-white, pagina-achtergrond */
+  --kleur-vlak: #ffffff;         /* kaarten/vlakken op de lichte basis */
+  --kleur-inkt: #1a2732;         /* bodytekst op licht */
+  --kleur-inkt-zacht: #4c5b66;   /* secundaire tekst op licht */
+
+  /* Accent — afgestemd op het goud van het Corps Global Services-logo */
+  --kleur-accent: #e9a825;       /* knoppen, strepen, nadruk */
+  --kleur-accent-donker: #96630f;/* hover-variant en accent op licht (≥ 4,5:1 contrast) */
+  --kleur-accent-tekst: #16202a; /* tekstkleur óp de accentknop */
+
+  /* Tekst op donkere vlakken */
+  --kleur-licht: #f4f2ec;
+  --kleur-licht-zacht: #aebac3;
+
+  /* Lijnen en randen */
+  --kleur-lijn: #e2ddd2;         /* subtiele rand op licht */
+  --kleur-lijn-donker: #2c4254;  /* subtiele rand op donker */
+
+  /* Placeholder-afbeeldingen (neutrale grijze blokken) */
+  --kleur-placeholder: #dcd8cf;
+  --kleur-placeholder-tekst: #57534a;
+
+  /* Focus-ring (toegankelijkheid) */
+  --kleur-focus: #1a6fb5;
+
+  /* ---- TYPOGRAFIE -------------------------------------------------------- */
+  /* Display: Archivo, semi-expanded en zwaar = stevig, institutioneel gezag */
+  --font-display: 'Archivo Var', 'Arial Black', sans-serif;
+  --font-display-stretch: 112%;
+  --font-display-gewicht: 750;
+  --font-display-spatiering: -0.015em;
+
+  /* Body: Public Sans = zeer leesbaar, zakelijk */
+  --font-body: 'Public Sans Var', system-ui, sans-serif;
+  --font-body-gewicht: 400;
+  --font-body-gewicht-vet: 640;
+
+  /* Vloeiende typografische schaal (mobiel → desktop) */
+  --tekst-xs: 0.8125rem;
+  --tekst-s: 0.9375rem;
+  --tekst-m: 1.0625rem;
+  --tekst-l: clamp(1.15rem, 1rem + 0.7vw, 1.35rem);
+  --tekst-xl: clamp(1.35rem, 1.15rem + 1vw, 1.75rem);
+  --tekst-2xl: clamp(1.7rem, 1.35rem + 1.7vw, 2.4rem);
+  --tekst-3xl: clamp(2.1rem, 1.5rem + 3vw, 3.4rem);
+  --regelhoogte-body: 1.65;
+  --regelhoogte-kop: 1.08;
+
+  /* ---- SPACING (verticale ritmes en ruimtes) ------------------------------ */
+  --ruimte-xs: 0.5rem;
+  --ruimte-s: 0.75rem;
+  --ruimte-m: 1.25rem;
+  --ruimte-l: 2rem;
+  --ruimte-xl: 3rem;
+  --ruimte-sectie: clamp(3.5rem, 2.5rem + 5vw, 6.5rem); /* tussen secties */
+
+  /* ---- VORM -------------------------------------------------------------- */
+  --radius-s: 3px;    /* knoppen, velden — bewust strak */
+  --radius-m: 6px;    /* kaarten */
+  --schaduw-kaart: 0 1px 2px rgba(19, 35, 47, 0.06), 0 8px 24px -12px rgba(19, 35, 47, 0.18);
+  --schaduw-kaart-hover: 0 2px 4px rgba(19, 35, 47, 0.08), 0 16px 32px -12px rgba(19, 35, 47, 0.26);
+
+  /* ---- LAYOUT ------------------------------------------------------------ */
+  --container-breedte: 72rem;    /* max. breedte van de inhoud */
+  --container-marge: clamp(1.1rem, 4vw, 2.5rem);
+
+  /* ---- SIGNATUUR: de reflectiestreep -------------------------------------- */
+  /* Dubbele accentlijn, zoals op een veiligheidsvest. Diktes/afstand: */
+  --streep-dikte: 3px;
+  --streep-afstand: 4px;
+  --streep-breedte: 3.5rem;
+
+  /* ---- OVERGANGEN --------------------------------------------------------- */
+  --overgang-snel: 150ms ease;
+  --overgang-reveal: 500ms cubic-bezier(0.2, 0.6, 0.2, 1);
+}

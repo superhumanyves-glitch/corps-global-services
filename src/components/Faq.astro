@@ -1,0 +1,33 @@
+---
+/**
+ * FAQ-sectie (uitklapbare vragen). De bijbehorende FAQPage structured data
+ * wordt op paginaniveau meegegeven (zie diensten/[slug].astro).
+ */
+import { labels } from '../content';
+
+interface Props {
+  items: readonly { vraag: string; antwoord: string }[];
+}
+const { items } = Astro.props;
+---
+
+<section class="sectie" aria-labelledby="faq-kop">
+  <div class="container faq-container">
+    <div class="sectie-kop">
+      <span class="reflectie" aria-hidden="true"></span>
+      <h2 id="faq-kop">{labels.veelgesteldeVragen}</h2>
+    </div>
+    <div class="faq-lijst">
+      {items.map((item) => (
+        <details class="faq-item">
+          <summary>{item.vraag}</summary>
+          <p class="faq-antwoord">{item.antwoord}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-container { max-width: 52rem; }
+</style>

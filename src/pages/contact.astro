@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { contact, bedrijf } from '../content';
+---
+
+<Base title={contact.seoTitel} description={contact.seoOmschrijving}>
+  <Breadcrumbs pad={[{ label: 'Contact' }]} />
+
+  <section class="sectie sectie--boven">
+    <div class="container contact-grid">
+      <div>
+        <span class="reflectie" aria-hidden="true"></span>
+        <h1>{contact.kop}</h1>
+        <p class="contact-intro">{contact.intro}</p>
+
+        <dl class="contact-gegevens">
+          <div>
+            <dt>Telefoon</dt>
+            <dd><a href={`tel:${bedrijf.telefoonLink}`}><strong>{bedrijf.telefoon}</strong></a></dd>
+          </div>
+          <div>
+            <dt>E-mail</dt>
+            <dd><a href={`mailto:${bedrijf.email}`}>{bedrijf.email}</a></dd>
+          </div>
+          <div>
+            <dt>Adres</dt>
+            <dd>{bedrijf.adres.straat}, {bedrijf.adres.postcode} {bedrijf.adres.plaats}</dd>
+          </div>
+          <div>
+            <dt>Bereikbaarheid</dt>
+            <dd>{bedrijf.openingstijden}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <QuoteForm id="offerte-formulier-contact" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sectie--boven { padding-top: var(--ruimte-l); }
+  .contact-grid {
+    display: grid;
+    gap: var(--ruimte-xl);
+    align-items: start;
+  }
+  @media (min-width: 56rem) {
+    .contact-grid { grid-template-columns: 1fr 1.3fr; }
+  }
+  .contact-intro {
+    margin-top: var(--ruimte-m);
+    font-size: var(--tekst-l);
+    color: var(--kleur-inkt-zacht);
+  }
+  .contact-gegevens {
+    display: grid;
+    gap: var(--ruimte-m);
+    margin-top: var(--ruimte-l);
+  }
+  .contact-gegevens dt {
+    font-size: var(--tekst-xs);
+    font-weight: var(--font-body-gewicht-vet);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--kleur-inkt-zacht);
+  }
+  .contact-gegevens dd { margin: 0; }
+  .contact-gegevens a { color: inherit; }
+</style>

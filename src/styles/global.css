@@ -1,0 +1,351 @@
+/* =============================================================================
+   GLOBAL.CSS — layout en componenten. Gebruikt UITSLUITEND tokens uit theme.css.
+   Voor her-thema'en hoef je hier niets te wijzigen.
+   ========================================================================== */
+
+/* ---- Reset & basis -------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: var(--font-body-gewicht);
+  font-size: var(--tekst-m);
+  line-height: var(--regelhoogte-body);
+  color: var(--kleur-inkt);
+  background: var(--kleur-papier);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-stretch: var(--font-display-stretch);
+  font-weight: var(--font-display-gewicht);
+  letter-spacing: var(--font-display-spatiering);
+  line-height: var(--regelhoogte-kop);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--tekst-3xl); }
+h2 { font-size: var(--tekst-2xl); }
+h3 { font-size: var(--tekst-xl); }
+
+p { max-width: 65ch; }
+
+a { color: inherit; }
+
+ul { padding-left: 1.2rem; }
+
+/* Zichtbare focus voor toetsenbordgebruikers */
+:focus-visible {
+  outline: 3px solid var(--kleur-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
+}
+
+/* ---- Layout-hulpen -------------------------------------------------------- */
+.container {
+  max-width: var(--container-breedte);
+  margin-inline: auto;
+  padding-inline: var(--container-marge);
+}
+
+.sectie { padding-block: var(--ruimte-sectie); }
+
+.sectie--donker {
+  background: linear-gradient(180deg, var(--kleur-nacht) 0%, var(--kleur-nacht-diep) 100%);
+  color: var(--kleur-licht);
+}
+
+.sectie--vlak { background: var(--kleur-vlak); }
+
+.sectie-kop { margin-bottom: var(--ruimte-l); }
+.sectie-kop p {
+  margin-top: var(--ruimte-s);
+  color: var(--kleur-inkt-zacht);
+  font-size: var(--tekst-l);
+}
+.sectie--donker .sectie-kop p { color: var(--kleur-licht-zacht); }
+
+/* ---- SIGNATUUR: de reflectiestreep ---------------------------------------
+   Dubbele accentlijn (veiligheidsvest-motief). Standaard vóór sectiekoppen. */
+.reflectie {
+  display: block;
+  width: var(--streep-breedte);
+  height: calc(var(--streep-dikte) * 2 + var(--streep-afstand));
+  margin-bottom: var(--ruimte-m);
+  background:
+    linear-gradient(var(--kleur-accent), var(--kleur-accent)) top / 100% var(--streep-dikte) no-repeat,
+    linear-gradient(var(--kleur-accent), var(--kleur-accent)) bottom / 100% var(--streep-dikte) no-repeat;
+}
+.reflectie--midden { margin-inline: auto; }
+
+/* Eyebrow: klein label boven een kop */
+.eyebrow {
+  display: block;
+  font-size: var(--tekst-xs);
+  font-weight: var(--font-body-gewicht-vet);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--kleur-accent-donker);
+  margin-bottom: var(--ruimte-s);
+}
+.sectie--donker .eyebrow { color: var(--kleur-accent); }
+
+/* ---- Knoppen (touch target ≥ 44px) ---------------------------------------- */
+.knop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.7rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-s);
+  font-family: var(--font-body);
+  font-size: var(--tekst-m);
+  font-weight: var(--font-body-gewicht-vet);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--overgang-snel), border-color var(--overgang-snel), color var(--overgang-snel);
+}
+
+.knop--primair {
+  background: var(--kleur-accent);
+  color: var(--kleur-accent-tekst);
+}
+.knop--primair:hover { background: var(--kleur-accent-donker); }
+
+.knop--omlijnd {
+  border-color: var(--kleur-lijn-donker);
+  color: var(--kleur-licht);
+  background: transparent;
+}
+.knop--omlijnd:hover { border-color: var(--kleur-accent); color: var(--kleur-accent); }
+
+.knop--omlijnd-licht {
+  border-color: var(--kleur-lijn);
+  color: var(--kleur-inkt);
+  background: transparent;
+}
+.knop--omlijnd-licht:hover { border-color: var(--kleur-accent-donker); color: var(--kleur-accent-donker); }
+
+/* ---- Kaarten-grid ---------------------------------------------------------- */
+.kaarten {
+  display: grid;
+  gap: var(--ruimte-m);
+  grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
+  padding: 0;
+  list-style: none;
+}
+
+.kaart {
+  background: var(--kleur-vlak);
+  border: 1px solid var(--kleur-lijn);
+  border-radius: var(--radius-m);
+  padding: var(--ruimte-l);
+  box-shadow: var(--schaduw-kaart);
+  transition: box-shadow var(--overgang-snel), border-color var(--overgang-snel);
+}
+.kaart:hover {
+  box-shadow: var(--schaduw-kaart-hover);
+  border-color: var(--kleur-accent);
+}
+.kaart h2,
+.kaart h3 { margin-bottom: var(--ruimte-xs); font-size: var(--tekst-l); }
+.kaart p { color: var(--kleur-inkt-zacht); font-size: var(--tekst-s); }
+.kaart a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: var(--ruimte-s);
+  font-weight: var(--font-body-gewicht-vet);
+  color: var(--kleur-accent-donker);
+  text-decoration: none;
+}
+.kaart a:hover { text-decoration: underline; }
+/* Hele kaart klikbaar via de link erin */
+.kaart { position: relative; }
+.kaart a::after { content: ''; position: absolute; inset: 0; }
+
+/* ---- Placeholder-afbeeldingen --------------------------------------------- */
+.foto-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  background: var(--kleur-placeholder);
+  border: 2px dashed var(--kleur-placeholder-tekst);
+  border-radius: var(--radius-m);
+  color: var(--kleur-placeholder-tekst);
+  font-size: var(--tekst-s);
+  font-weight: var(--font-body-gewicht-vet);
+  text-align: center;
+  padding: var(--ruimte-m);
+}
+
+/* ---- Formulieren ------------------------------------------------------------ */
+.formulier {
+  display: grid;
+  gap: var(--ruimte-m);
+  background: var(--kleur-vlak);
+  border: 1px solid var(--kleur-lijn);
+  border-radius: var(--radius-m);
+  padding: var(--ruimte-l);
+  box-shadow: var(--schaduw-kaart);
+}
+
+.veld { display: grid; gap: 0.35rem; }
+.veld label {
+  font-size: var(--tekst-s);
+  font-weight: var(--font-body-gewicht-vet);
+}
+.veld input,
+.veld select,
+.veld textarea {
+  min-height: 48px;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--kleur-lijn);
+  border-radius: var(--radius-s);
+  background: var(--kleur-papier);
+  font: inherit;
+  color: inherit;
+  width: 100%;
+}
+.veld textarea { resize: vertical; min-height: 6rem; }
+.veld input:focus-visible,
+.veld select:focus-visible,
+.veld textarea:focus-visible { outline-offset: 0; }
+
+.formulier-melding {
+  display: none;
+  padding: var(--ruimte-m);
+  border-radius: var(--radius-s);
+  font-weight: var(--font-body-gewicht-vet);
+}
+.formulier-melding--succes { background: #e5f2e0; color: #1e4d17; }
+.formulier-melding--fout { background: #f7e3e0; color: #7a2317; }
+.formulier-melding.zichtbaar { display: block; }
+
+.formulier-belofte {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--tekst-s);
+  color: var(--kleur-inkt-zacht);
+}
+
+@media (min-width: 40rem) {
+  .formulier--twee-kolommen {
+    grid-template-columns: 1fr 1fr;
+  }
+  .formulier--twee-kolommen .veld--breed,
+  .formulier--twee-kolommen .formulier-melding,
+  .formulier--twee-kolommen .formulier-voet { grid-column: 1 / -1; }
+}
+.formulier-voet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ruimte-m);
+}
+
+/* ---- FAQ (details/summary) --------------------------------------------------- */
+.faq-lijst { display: grid; gap: var(--ruimte-s); }
+.faq-item {
+  background: var(--kleur-vlak);
+  border: 1px solid var(--kleur-lijn);
+  border-radius: var(--radius-m);
+}
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ruimte-m);
+  min-height: 48px;
+  padding: var(--ruimte-m);
+  cursor: pointer;
+  font-weight: var(--font-body-gewicht-vet);
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: '+';
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: var(--tekst-xl);
+  line-height: 1;
+  color: var(--kleur-accent-donker);
+  transition: transform var(--overgang-snel);
+}
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item .faq-antwoord {
+  padding: 0 var(--ruimte-m) var(--ruimte-m);
+  color: var(--kleur-inkt-zacht);
+}
+
+/* ---- Breadcrumbs -------------------------------------------------------------- */
+.breadcrumbs {
+  padding-block: var(--ruimte-m);
+  font-size: var(--tekst-s);
+  color: var(--kleur-inkt-zacht);
+}
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+}
+.breadcrumbs li:not(:last-child)::after { content: '›'; margin-left: 0.4rem; }
+.breadcrumbs a { color: inherit; }
+
+/* ---- Checklijst (vinkjes) ------------------------------------------------------ */
+.vinklijst {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--ruimte-s);
+}
+.vinklijst li {
+  display: flex;
+  gap: 0.65rem;
+  align-items: baseline;
+}
+.vinklijst li::before {
+  content: '✓';
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--kleur-accent-donker);
+}
+.sectie--donker .vinklijst li::before { color: var(--kleur-accent); }
+
+/* ---- Scroll-reveal (spaarzaam; gerespecteerd: prefers-reduced-motion) ----------
+   Alleen actief als JS beschikbaar is (html.js) — zonder JS blijft alles zichtbaar. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--overgang-reveal), transform var(--overgang-reveal);
+}
+.js .reveal.zichtbaar { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

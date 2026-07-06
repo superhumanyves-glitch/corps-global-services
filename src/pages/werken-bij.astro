@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ApplyForm from '../components/ApplyForm.astro';
+import PlaceholderImage from '../components/PlaceholderImage.astro';
+import { werkenBij, bedrijf } from '../content';
+
+// JobPosting structured data → vindbaar via Google Vacatures
+const jobJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'JobPosting',
+  title: werkenBij.vacature.functietitel,
+  description: `${werkenBij.intro} ${werkenBij.waarom.join(' ')}`,
+  datePosted: werkenBij.vacature.datumGeplaatst,
+  employmentType: werkenBij.vacature.dienstverband,
+  hiringOrganization: {
+    '@type': 'Organization',
+    name: bedrijf.naam,
+    sameAs: Astro.site?.toString(),
+  },
+  jobLocation: {
+    '@type': 'Place',
+    address: {
+      '@type': 'PostalAddress',
+      addressRegion: bedrijf.regio,
+      addressCountry: 'NL',
+    },
+  },
+  baseSalary: {
+    '@type': 'MonetaryAmount',
+    currency: 'EUR',
+    value: { '@type': 'QuantitativeValue', unitText: 'HOUR' },
+  },
+  qualifications: werkenBij.vereisten.join('; '),
+};
+---
+
+<Base title={werkenBij.seoTitel} description={werkenBij.seoOmschrijving} jsonLd={[jobJsonLd]}>
+  <Breadcrumbs pad={[{ label: 'Werken bij' }]} />
+
+  <section class="sectie sectie--boven">
+    <div class="container werken-grid">
+      <div>
+        <span class="reflectie" aria-hidden="true"></span>
+        <h1>{werkenBij.kop}</h1>
+        <p class="werken-intro">{werkenBij.intro}</p>
+      </div>
+      <PlaceholderImage label={werkenBij.fotoLabel} ratio="4 / 3" />
+    </div>
+  </section>
+
+  <section class="sectie sectie--vlak" aria-labelledby="waarom-kop">
+    <div class="container werken-grid">
+      <div>
+        <h2 id="waarom-kop">{werkenBij.waaromKop}</h2>
+        <ul class="vinklijst werken-lijst">
+          {werkenBij.waarom.map((punt) => (
+            <li>{punt}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2>{werkenBij.vereistenKop}</h2>
+        <ul class="vinklijst werken-lijst">
+          {werkenBij.vereisten.map((punt) => (
+            <li>{punt}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sectie" aria-labelledby="solliciteer-kop" id="solliciteren">
+    <div class="container werken-grid">
+      <div class="sectie-kop">
+        <span class="reflectie" aria-hidden="true"></span>
+        <h2 id="solliciteer-kop">{werkenBij.formulierKop}</h2>
+        <p>{werkenBij.formulierIntro}</p>
+      </div>
+      <ApplyForm />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sectie--boven { padding-top: var(--ruimte-l); }
+  .werken-grid {
+    display: grid;
+    gap: var(--ruimte-xl);
+    align-items: start;
+  }
+  @media (min-width: 56rem) {
+    .werken-grid { grid-template-columns: 1.2fr 1fr; }
+  }
+  .werken-intro {
+    margin-top: var(--ruimte-m);
+    font-size: var(--tekst-l);
+    color: var(--kleur-inkt-zacht);
+  }
+  .werken-lijst { margin-top: var(--ruimte-m); }
+</style>

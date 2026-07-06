@@ -1,0 +1,130 @@
+---
+/**
+ * Basislayout voor elke pagina: SEO-head (title, description, canonical,
+ * Open Graph, Twitter), fonts-preload, sitebrede LocalBusiness/SecurityService
+ * structured data, header, footer en sticky belknop.
+ */
+import '../theme.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StickyCall from '../components/StickyCall.astro';
+import { bedrijf, steden } from '../content';
+import { pad } from '../paden';
+import archivoUrl from '../fonts/archivo-var.woff2?url';
+import publicSansUrl from '../fonts/public-sans-var.woff2?url';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Extra JSON-LD blokken voor deze pagina (FAQ, vacature, breadcrumbs…) */
+  jsonLd?: object[];
+}
+const { title, description, jsonLd = [] } = Astro.props;
+
+// Demo op GitHub Pages? Dan noindex, zodat Google de demo niet indexeert.
+const isDemo = Astro.site?.hostname.endsWith('github.io') ?? false;
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site);
+
+// Sitebrede structured data: LocalBusiness + SecurityService
+const localBusiness = {
+  '@context': 'https://schema.org',
+  '@type': ['LocalBusiness', 'SecurityService'],
+  name: bedrijf.naam,
+  description: bedrijf.omschrijving,
+  url: Astro.site?.toString(),
+  telephone: bedrijf.telefoonLink,
+  email: bedrijf.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: bedrijf.adres.straat,
+    postalCode: bedrijf.adres.postcode,
+    addressLocality: bedrijf.adres.plaats,
+    addressRegion: bedrijf.regio,
+    addressCountry: 'NL',
+  },
+  areaServed: steden.map((stad) => ({ '@type': 'City', name: stad })),
+  openingHours: 'Mo-Fr 08:00-17:30',
+};
+---
+
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {isDemo && <meta name="robots" content="noindex" />}
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href={pad('/favicon.png')} />
+    <link rel="sitemap" href={pad('/sitemap-index.xml')} />
+
+    <!-- Fonts: zelf gehost, preload voorkomt tekst-verspringing -->
+    <link rel="preload" href={archivoUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={publicSansUrl} as="font" type="font/woff2" crossorigin />
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={bedrijf.naam} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:image" content={new URL(pad('/images/logo.png'), Astro.site)} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
+    {jsonLd.map((blok) => (
+      <script type="application/ld+json" set:html={JSON.stringify(blok)} />
+    ))}
+  </head>
+  <body>
+    <a class="skiplink" href="#inhoud">Direct naar inhoud</a>
+    <Header />
+    <main id="inhoud">
+      <slot />
+    </main>
+    <Footer />
+    <StickyCall />
+
+    <script>
+      // Eén subtiele scroll-reveal; respecteert prefers-reduced-motion.
+      const reduceer = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const elementen = document.querySelectorAll('.reveal');
+      if (reduceer || !('IntersectionObserver' in window)) {
+        elementen.forEach((el) => el.classList.add('zichtbaar'));
+      } else {
+        const kijker = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('zichtbaar');
+                kijker.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px' }
+        );
+        elementen.forEach((el) => kijker.observe(el));
+      }
+    </script>
+
+    <style>
+      .skiplink {
+        position: absolute;
+        left: -999px;
+        top: 0;
+        z-index: 100;
+        background: var(--kleur-accent);
+        color: var(--kleur-accent-tekst);
+        padding: 0.75rem 1.25rem;
+        font-weight: var(--font-body-gewicht-vet);
+        text-decoration: none;
+      }
+      .skiplink:focus { left: 0; }
+    </style>
+  </body>
+</html>

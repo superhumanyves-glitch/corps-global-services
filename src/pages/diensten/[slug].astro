@@ -1,0 +1,108 @@
+---
+/**
+ * Detailpagina per dienst — automatisch gegenereerd uit de `diensten`-lijst
+ * in content.ts. Een dienst toevoegen in content.ts = een nieuwe pagina.
+ */
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import Faq from '../../components/Faq.astro';
+import PlaceholderImage from '../../components/PlaceholderImage.astro';
+import { diensten, labels } from '../../content';
+import { pad } from '../../paden';
+
+export function getStaticPaths() {
+  return diensten.map((dienst) => ({ params: { slug: dienst.slug }, props: { dienst } }));
+}
+
+const { dienst } = Astro.props;
+const gerelateerd = diensten.filter((d) => (dienst.gerelateerd as readonly string[]).includes(d.slug));
+
+// FAQPage structured data voor Google, gevoed door de FAQ in content.ts
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: dienst.faq.map((item) => ({
+    '@type': 'Question',
+    name: item.vraag,
+    acceptedAnswer: { '@type': 'Answer', text: item.antwoord },
+  })),
+};
+---
+
+<Base title={dienst.seoTitel} description={dienst.seoOmschrijving} jsonLd={[faqJsonLd]}>
+  <Breadcrumbs pad={[{ label: 'Diensten', url: '/diensten' }, { label: dienst.naam }]} />
+
+  <article>
+    <section class="sectie sectie--boven">
+      <div class="container dienst-grid">
+        <div>
+          <span class="reflectie" aria-hidden="true"></span>
+          <h1>{dienst.kop}</h1>
+          <p class="dienst-intro">{dienst.intro}</p>
+          <div class="dienst-knoppen">
+            <a class="knop knop--primair" href={pad('/contact')}>{labels.offerteAanvragen}</a>
+          </div>
+        </div>
+        <PlaceholderImage label={dienst.fotoLabel} ratio="4 / 3" />
+      </div>
+    </section>
+
+    <section class="sectie sectie--vlak" aria-labelledby="inhoud-kop">
+      <div class="container dienst-grid">
+        <div>
+          <h2 id="inhoud-kop">Wat u van ons krijgt</h2>
+          <ul class="vinklijst dienst-punten">
+            {dienst.punten.map((punt) => (
+              <li>{punt}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2>Voor wie</h2>
+          <p class="dienst-voorwie">{dienst.voorWie}</p>
+        </div>
+      </div>
+    </section>
+
+    <Faq items={dienst.faq} />
+
+    <section class="sectie sectie--vlak" aria-labelledby="gerelateerd-kop">
+      <div class="container">
+        <h2 id="gerelateerd-kop" class="gerelateerd-kop">{labels.gerelateerdeDiensten}</h2>
+        <ul class="kaarten">
+          {gerelateerd.map((d) => (
+            <li class="kaart">
+              <h3>{d.naam}</h3>
+              <p>{d.kaartTekst}</p>
+              <a href={pad(`/diensten/${d.slug}`)}>{labels.meerOver} {d.naam.toLowerCase()} →</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <CtaSection />
+  </article>
+</Base>
+
+<style>
+  .sectie--boven { padding-top: var(--ruimte-l); }
+  .dienst-grid {
+    display: grid;
+    gap: var(--ruimte-xl);
+    align-items: start;
+  }
+  @media (min-width: 56rem) {
+    .dienst-grid { grid-template-columns: 1.2fr 1fr; }
+  }
+  .dienst-intro {
+    margin-top: var(--ruimte-m);
+    font-size: var(--tekst-l);
+    color: var(--kleur-inkt-zacht);
+  }
+  .dienst-knoppen { margin-top: var(--ruimte-l); }
+  .dienst-punten { margin-top: var(--ruimte-m); }
+  .dienst-voorwie { margin-top: var(--ruimte-m); color: var(--kleur-inkt-zacht); }
+  .gerelateerd-kop { margin-bottom: var(--ruimte-l); }
+</style>

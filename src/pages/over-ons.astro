@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaSection from '../components/CtaSection.astro';
+import PlaceholderImage from '../components/PlaceholderImage.astro';
+import { overOns, cijfers } from '../content';
+---
+
+<Base title={overOns.seoTitel} description={overOns.seoOmschrijving}>
+  <Breadcrumbs pad={[{ label: 'Over ons' }]} />
+
+  <section class="sectie sectie--boven">
+    <div class="container over-grid">
+      <div>
+        <span class="reflectie" aria-hidden="true"></span>
+        <h1>{overOns.kop}</h1>
+        {overOns.verhaal.map((alinea) => (
+          <p class="over-alinea">{alinea}</p>
+        ))}
+      </div>
+      <div>
+        <h2 class="over-subkop">{overOns.teamKop}</h2>
+        <PlaceholderImage label={overOns.teamFotoLabel} ratio="4 / 3" />
+      </div>
+    </div>
+  </section>
+
+  <section class="sectie sectie--donker" aria-label="Kerncijfers">
+    <div class="container">
+      <dl class="cijfers">
+        {cijfers.map((c) => (
+          <div class="cijfer reveal">
+            <dt>{c.label}</dt>
+            <dd>{c.getal}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="sectie" aria-labelledby="werkgebied-kop">
+    <div class="container over-grid">
+      <div>
+        <span class="reflectie" aria-hidden="true"></span>
+        <h2 id="werkgebied-kop">{overOns.werkgebiedKop}</h2>
+        <p class="over-alinea">{overOns.werkgebiedTekst}</p>
+      </div>
+      <PlaceholderImage label={overOns.werkgebiedFotoLabel} ratio="4 / 3" />
+    </div>
+  </section>
+
+  <CtaSection />
+</Base>
+
+<style>
+  .sectie--boven { padding-top: var(--ruimte-l); }
+  .over-grid {
+    display: grid;
+    gap: var(--ruimte-xl);
+    align-items: start;
+  }
+  @media (min-width: 56rem) {
+    .over-grid { grid-template-columns: 1.2fr 1fr; }
+  }
+  .over-alinea { margin-top: var(--ruimte-m); color: var(--kleur-inkt-zacht); }
+  .over-subkop { font-size: var(--tekst-l); margin-bottom: var(--ruimte-m); }
+
+  .cijfers {
+    display: grid;
+    gap: var(--ruimte-l);
+    grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+    margin: 0;
+  }
+  .cijfer { display: grid; }
+  .cijfer dd {
+    order: -1;
+    margin: 0;
+    font-family: var(--font-display);
+    font-stretch: var(--font-display-stretch);
+    font-weight: var(--font-display-gewicht);
+    font-size: var(--tekst-2xl);
+    color: var(--kleur-accent);
+  }
+  .cijfer dt { color: var(--kleur-licht-zacht); font-size: var(--tekst-s); }
+</style>

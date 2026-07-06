@@ -1,0 +1,224 @@
+---
+import Base from '../layouts/Base.astro';
+import PlaceholderImage from '../components/PlaceholderImage.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { bedrijf, home, diensten, cijfers, keurmerken, labels } from '../content';
+import { pad } from '../paden';
+---
+
+<Base title={home.seoTitel} description={home.seoOmschrijving}>
+  <!-- HERO: belofte + CTA's + vertrouwen boven de vouw -->
+  <section class="hero">
+    <div class="container hero__binnen">
+      <div class="hero__tekst">
+        <span class="eyebrow">{home.hero.eyebrow}</span>
+        <h1>{home.hero.kop}</h1>
+        <p class="hero__subregel">{home.hero.subregel}</p>
+        <div class="hero__knoppen">
+          <a class="knop knop--primair" href={pad(home.hero.ctaPrimairUrl)}>{home.hero.ctaPrimair}</a>
+          <a class="knop knop--omlijnd" href={`tel:${bedrijf.telefoonLink}`}>
+            {home.hero.ctaSecundair}: {bedrijf.telefoon}
+          </a>
+        </div>
+        <!-- Vertrouwen direct zichtbaar: ND-nummer + cijfers -->
+        <ul class="hero__vertrouwen">
+          <li><strong>{bedrijf.ndNummer}</strong></li>
+          {cijfers.slice(0, 2).map((c) => (
+            <li><strong>{c.getal}</strong> {c.label}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="hero__foto">
+        <PlaceholderImage label={home.hero.fotoLabel} ratio="4 / 5" />
+      </div>
+    </div>
+  </section>
+
+  <!-- DIENSTEN -->
+  <section class="sectie" aria-labelledby="diensten-kop">
+    <div class="container">
+      <div class="sectie-kop">
+        <span class="reflectie" aria-hidden="true"></span>
+        <h2 id="diensten-kop">{home.dienstenKop}</h2>
+        <p>{home.dienstenIntro}</p>
+      </div>
+      <ul class="kaarten">
+        {diensten.map((d) => (
+          <li class="kaart reveal">
+            <h3>{d.naam}</h3>
+            <p>{d.kaartTekst}</p>
+            <a href={pad(`/diensten/${d.slug}`)}>{labels.meerOver} {d.naam.toLowerCase()} →</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- TWEE-DOELGROEPEN-SPLITSING -->
+  <section class="sectie sectie--donker" aria-labelledby="splitsing-kop">
+    <div class="container">
+      <div class="sectie-kop sectie-kop--midden">
+        <span class="reflectie reflectie--midden" aria-hidden="true"></span>
+        <h2 id="splitsing-kop">{home.splitsing.kop}</h2>
+      </div>
+      <div class="splitsing">
+        {[home.splitsing.opdrachtgever, home.splitsing.kandidaat].map((route) => (
+          <div class="splitsing__kaart reveal">
+            <h3>{route.kop}</h3>
+            <p>{route.tekst}</p>
+            <a class="knop knop--primair" href={pad(route.url)}>{route.cta}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- USP'S -->
+  <section class="sectie" aria-labelledby="usps-kop">
+    <div class="container">
+      <div class="sectie-kop">
+        <span class="reflectie" aria-hidden="true"></span>
+        <h2 id="usps-kop">{home.uspsKop}</h2>
+      </div>
+      <div class="usps">
+        {home.usps.map((usp) => (
+          <div class="usp reveal">
+            <h3>{usp.titel}</h3>
+            <p>{usp.tekst}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- KEURMERKEN-STROOK -->
+  <section class="keurmerken-strook" aria-label="Keurmerken en certificeringen">
+    <div class="container">
+      <ul>
+        {keurmerken.map((k) => (
+          <li><strong>{k.naam}</strong><span>{k.uitleg}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- OFFERTEFORMULIER -->
+  <section class="sectie" aria-labelledby="offerte-kop" id="offerte">
+    <div class="container offerte-grid">
+      <div class="sectie-kop">
+        <span class="reflectie" aria-hidden="true"></span>
+        <h2 id="offerte-kop">{home.offerteKop}</h2>
+        <p>{home.offerteIntro}</p>
+        <p class="offerte-bel">
+          Liever bellen? <a href={`tel:${bedrijf.telefoonLink}`}><strong>{bedrijf.telefoon}</strong></a>
+        </p>
+      </div>
+      <QuoteForm />
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* HERO — donker, met subtiel plattegrond-puntraster */
+  .hero {
+    background:
+      radial-gradient(circle at 1px 1px, rgba(244, 242, 236, 0.07) 1px, transparent 0) 0 0 / 28px 28px,
+      linear-gradient(165deg, var(--kleur-nacht) 55%, var(--kleur-nacht-diep) 100%);
+    color: var(--kleur-licht);
+    padding-block: var(--ruimte-sectie);
+  }
+  .hero__binnen {
+    display: grid;
+    gap: var(--ruimte-xl);
+    align-items: center;
+  }
+  .hero__subregel {
+    margin-top: var(--ruimte-m);
+    font-size: var(--tekst-l);
+    color: var(--kleur-licht-zacht);
+  }
+  .hero__knoppen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ruimte-s);
+    margin-top: var(--ruimte-l);
+  }
+  .hero__vertrouwen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ruimte-s) var(--ruimte-l);
+    list-style: none;
+    padding: var(--ruimte-m) 0 0;
+    margin-top: var(--ruimte-l);
+    border-top: 1px solid var(--kleur-lijn-donker);
+    font-size: var(--tekst-s);
+    color: var(--kleur-licht-zacht);
+  }
+  .hero__vertrouwen strong { color: var(--kleur-licht); }
+  .hero__foto { max-width: 26rem; width: 100%; }
+  @media (min-width: 56rem) {
+    .hero__binnen { grid-template-columns: 1.3fr 1fr; }
+    .hero__foto { justify-self: end; }
+  }
+
+  .sectie-kop--midden { text-align: center; }
+
+  /* Splitsing: twee routes */
+  .splitsing {
+    display: grid;
+    gap: var(--ruimte-m);
+  }
+  .splitsing__kaart {
+    background: var(--kleur-nacht-vlak);
+    border: 1px solid var(--kleur-lijn-donker);
+    border-radius: var(--radius-m);
+    padding: var(--ruimte-l);
+  }
+  .splitsing__kaart h3 { margin-bottom: var(--ruimte-s); }
+  .splitsing__kaart p { color: var(--kleur-licht-zacht); margin-bottom: var(--ruimte-l); }
+  @media (min-width: 48rem) {
+    .splitsing { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* USP's */
+  .usps {
+    display: grid;
+    gap: var(--ruimte-l);
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  }
+  .usp h3 {
+    font-size: var(--tekst-l);
+    margin-bottom: var(--ruimte-xs);
+  }
+  .usp p { color: var(--kleur-inkt-zacht); font-size: var(--tekst-s); }
+
+  /* Keurmerken-strook */
+  .keurmerken-strook {
+    background: var(--kleur-vlak);
+    border-block: 1px solid var(--kleur-lijn);
+    padding-block: var(--ruimte-l);
+  }
+  .keurmerken-strook ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ruimte-m) var(--ruimte-xl);
+    list-style: none;
+    padding: 0;
+  }
+  .keurmerken-strook li { display: grid; }
+  .keurmerken-strook span {
+    font-size: var(--tekst-xs);
+    color: var(--kleur-inkt-zacht);
+  }
+
+  /* Offerte */
+  .offerte-grid {
+    display: grid;
+    gap: var(--ruimte-xl);
+    align-items: start;
+  }
+  .offerte-bel { margin-top: var(--ruimte-m); }
+  @media (min-width: 56rem) {
+    .offerte-grid { grid-template-columns: 1fr 1.3fr; }
+  }
+</style>

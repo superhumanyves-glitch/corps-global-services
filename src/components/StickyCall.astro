@@ -1,0 +1,35 @@
+---
+/**
+ * Sticky actiebalk onderaan het scherm — alleen zichtbaar op mobiel.
+ * Bellen en offerte aanvragen zijn zo altijd binnen duimbereik.
+ */
+import { bedrijf, labels } from '../content';
+import { pad } from '../paden';
+---
+
+<div class="sticky-bel" role="region" aria-label="Snel contact">
+  <a class="knop knop--primair" href={`tel:${bedrijf.telefoonLink}`}>
+    {labels.belDirect}
+  </a>
+  <a class="knop knop--omlijnd" href={pad('/contact')}>{labels.offerteAanvragen}</a>
+</div>
+
+<style>
+  .sticky-bel {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 40;
+    display: none;
+    gap: var(--ruimte-s);
+    padding: 0.6rem var(--container-marge) calc(0.6rem + env(safe-area-inset-bottom));
+    background: var(--kleur-nacht);
+    border-top: 1px solid var(--kleur-lijn-donker);
+  }
+  .sticky-bel .knop { flex: 1; }
+  @media (max-width: 48rem) {
+    .sticky-bel { display: flex; }
+    /* Ruimte onderaan de pagina zodat de balk geen content bedekt */
+    :global(body) { padding-bottom: 5rem; }
+  }
+</style>

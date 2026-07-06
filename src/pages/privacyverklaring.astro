@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { privacy } from '../content';
+---
+
+<Base title={privacy.seoTitel} description={privacy.seoOmschrijving}>
+  <Breadcrumbs pad={[{ label: privacy.kop }]} />
+
+  <section class="sectie sectie--boven">
+    <div class="container privacy-container">
+      <span class="reflectie" aria-hidden="true"></span>
+      <h1>{privacy.kop}</h1>
+      <p class="privacy-datum">{privacy.laatstBijgewerkt}</p>
+
+      {privacy.secties.map((sectie) => (
+        <section class="privacy-sectie">
+          <h2>{sectie.kop}</h2>
+          <p>{sectie.tekst}</p>
+        </section>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sectie--boven { padding-top: var(--ruimte-l); }
+  .privacy-container { max-width: 46rem; }
+  .privacy-datum {
+    margin-top: var(--ruimte-s);
+    color: var(--kleur-inkt-zacht);
+    font-size: var(--tekst-s);
+  }
+  .privacy-sectie { margin-top: var(--ruimte-l); }
+  .privacy-sectie h2 { font-size: var(--tekst-l); margin-bottom: var(--ruimte-xs); }
+  .privacy-sectie p { color: var(--kleur-inkt-zacht); }
+</style>

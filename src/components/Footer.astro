@@ -1,0 +1,122 @@
+---
+/**
+ * Footer op elke pagina, met wettelijk verplichte gegevens:
+ * ND-nummer en KvK-nummer (vereist voor NL beveiligingsbedrijven).
+ */
+import { bedrijf, navigatie, diensten, footer, keurmerken } from '../content';
+import { pad } from '../paden';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__kolommen">
+      <div>
+        <p class="site-footer__naam">{bedrijf.naam}</p>
+        <span class="reflectie" aria-hidden="true"></span>
+        <p>{footer.slogan}</p>
+      </div>
+
+      <nav aria-label={footer.kolomDiensten}>
+        <h2>{footer.kolomDiensten}</h2>
+        <ul>
+          {diensten.map((d) => (
+            <li><a href={pad(`/diensten/${d.slug}`)}>{d.naam}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label={footer.kolomBedrijf}>
+        <h2>{footer.kolomBedrijf}</h2>
+        <ul>
+          {navigatie.map((item) => (
+            <li><a href={pad(item.url)}>{item.label}</a></li>
+          ))}
+          <li><a href={pad('/privacyverklaring')}>{footer.privacyLabel}</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2>{footer.kolomContact}</h2>
+        <ul class="site-footer__contact">
+          <li><a href={`tel:${bedrijf.telefoonLink}`}>{bedrijf.telefoon}</a></li>
+          <li><a href={`mailto:${bedrijf.email}`}>{bedrijf.email}</a></li>
+          <li>{bedrijf.adres.straat}, {bedrijf.adres.postcode} {bedrijf.adres.plaats}</li>
+          <li>{bedrijf.openingstijden}</li>
+        </ul>
+      </div>
+    </div>
+
+    <ul class="site-footer__keurmerken" aria-label="Keurmerken en certificeringen">
+      {keurmerken.map((k) => (
+        <li title={k.uitleg}>{k.naam}</li>
+      ))}
+    </ul>
+
+    <div class="site-footer__wettelijk">
+      <p><strong>{bedrijf.ndNummer}</strong> · {bedrijf.kvkNummer}</p>
+      <p>{footer.copyright}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--kleur-nacht-diep);
+    color: var(--kleur-licht-zacht);
+    padding-block: var(--ruimte-xl);
+    font-size: var(--tekst-s);
+  }
+  .site-footer__kolommen {
+    display: grid;
+    gap: var(--ruimte-l);
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+    margin-bottom: var(--ruimte-xl);
+  }
+  .site-footer__naam {
+    font-family: var(--font-display);
+    font-stretch: var(--font-display-stretch);
+    font-weight: var(--font-display-gewicht);
+    font-size: var(--tekst-l);
+    color: var(--kleur-licht);
+    text-transform: uppercase;
+    margin-bottom: var(--ruimte-s);
+  }
+  .site-footer h2 {
+    font-family: var(--font-body);
+    font-size: var(--tekst-xs);
+    font-weight: var(--font-body-gewicht-vet);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--kleur-licht);
+    margin-bottom: var(--ruimte-s);
+  }
+  .site-footer ul { list-style: none; padding: 0; display: grid; gap: 0.25rem; }
+  .site-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .site-footer a:hover { color: var(--kleur-licht); text-decoration: underline; }
+
+  .site-footer__keurmerken {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: var(--ruimte-s) var(--ruimte-l);
+    padding-block: var(--ruimte-m);
+    border-top: 1px solid var(--kleur-lijn-donker);
+    border-bottom: 1px solid var(--kleur-lijn-donker);
+  }
+  .site-footer__keurmerken li {
+    font-weight: var(--font-body-gewicht-vet);
+    color: var(--kleur-licht);
+  }
+  .site-footer__wettelijk {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--ruimte-s);
+    padding-top: var(--ruimte-m);
+  }
+</style>

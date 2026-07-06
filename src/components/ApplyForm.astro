@@ -1,0 +1,88 @@
+---
+/**
+ * Open sollicitatieformulier voor kandidaat-beveiligers:
+ * naam, telefoon, diploma ja/nee, beschikbaarheid.
+ */
+import { bedrijf, contact } from '../content';
+const f = contact.sollicitatieFormulier;
+---
+
+<form class="formulier" id="sollicitatie-formulier">
+  <div class="veld">
+    <label for="sollicitatie-naam">{f.naam}</label>
+    <input id="sollicitatie-naam" name="naam" type="text" autocomplete="name" required />
+  </div>
+  <div class="veld">
+    <label for="sollicitatie-telefoon">{f.telefoon}</label>
+    <input id="sollicitatie-telefoon" name="telefoon" type="tel" autocomplete="tel" required />
+  </div>
+  <fieldset class="veld diploma-veld">
+    <legend>{f.diploma}</legend>
+    <div class="diploma-opties">
+      <label class="diploma-optie">
+        <input type="radio" name="diploma" value="ja" required />
+        {f.diplomaJa}
+      </label>
+      <label class="diploma-optie">
+        <input type="radio" name="diploma" value="nee" />
+        {f.diplomaNee}
+      </label>
+    </div>
+  </fieldset>
+  <div class="veld">
+    <label for="sollicitatie-beschikbaarheid">{f.beschikbaarheid}</label>
+    <input
+      id="sollicitatie-beschikbaarheid"
+      name="beschikbaarheid"
+      type="text"
+      placeholder={f.beschikbaarheidPlaceholder}
+      required
+    />
+  </div>
+
+  <p class="formulier-melding formulier-melding--succes" role="status">{f.succes}</p>
+  <p class="formulier-melding formulier-melding--fout" role="alert">
+    {f.fout} <a href={`mailto:${bedrijf.email}`}>{bedrijf.email}</a>.
+  </p>
+
+  <div class="formulier-voet">
+    <button class="knop knop--primair" type="submit">{f.verstuur}</button>
+  </div>
+</form>
+
+<script>
+  import { koppelFormulier } from '../scripts/forms';
+  import { bedrijf } from '../content';
+  koppelFormulier('sollicitatie-formulier', {
+    onderwerp: 'Sollicitatie beveiliger via website',
+    email: bedrijf.email,
+    endpoint: bedrijf.formulierEndpoint,
+  });
+</script>
+
+<style>
+  .diploma-veld {
+    border: none;
+    padding: 0;
+  }
+  .diploma-veld legend {
+    font-size: var(--tekst-s);
+    font-weight: var(--font-body-gewicht-vet);
+    margin-bottom: 0.35rem;
+    padding: 0;
+  }
+  .diploma-opties { display: flex; gap: var(--ruimte-m); flex-wrap: wrap; }
+  .diploma-optie {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .diploma-optie input {
+    width: 1.25rem;
+    height: 1.25rem;
+    min-height: 0;
+    accent-color: var(--kleur-accent-donker);
+  }
+</style>

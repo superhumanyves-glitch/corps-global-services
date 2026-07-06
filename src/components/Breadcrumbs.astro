@@ -1,0 +1,43 @@
+---
+/**
+ * Kruimelpad op subpagina's + bijbehorende BreadcrumbList structured data.
+ * Gebruik: <Breadcrumbs pad={[{ label: 'Diensten', url: '/diensten' }, { label: 'Objectbeveiliging' }]} />
+ */
+import { labels } from '../content';
+import { pad as basisPad } from '../paden';
+
+interface Kruimel {
+  label: string;
+  url?: string; // laatste kruimel (huidige pagina) heeft geen url
+}
+interface Props {
+  pad: Kruimel[];
+}
+const { pad } = Astro.props;
+const alle: Kruimel[] = [{ label: labels.breadcrumbHome, url: '/' }, ...pad];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: alle.map((kruimel, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: kruimel.label,
+    ...(kruimel.url ? { item: new URL(basisPad(kruimel.url), Astro.site).toString() } : {}),
+  })),
+};
+---
+
+<nav class="breadcrumbs" aria-label="Kruimelpad">
+  <div class="container">
+    <ol>
+      {alle.map((kruimel) => (
+        <li>
+          {kruimel.url ? <a href={basisPad(kruimel.url)}>{kruimel.label}</a> : <span aria-current="page">{kruimel.label}</span>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</nav>
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

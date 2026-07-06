@@ -1,0 +1,210 @@
+---
+/**
+ * Header: logo, hoofdnavigatie, telefoonnummer (desktop) en hamburger (mobiel).
+ * In het mobiele menu staan de 3 belangrijkste acties bovenaan.
+ */
+import { bedrijf, navigatie, labels } from '../content';
+import { pad } from '../paden';
+const basis = import.meta.env.BASE_URL.replace(/\/$/, '');
+const zonderBasis = Astro.url.pathname.startsWith(basis)
+  ? Astro.url.pathname.slice(basis.length)
+  : Astro.url.pathname;
+const huidigPad = zonderBasis.replace(/\/$/, '') || '/';
+---
+
+<header class="site-header">
+  <div class="container site-header__binnen">
+    <a href={pad('/')} class="logo" aria-label={`${bedrijf.naam} — home`}>
+      <img src={pad('/images/logo-klein.png')} alt="" width="54" height="40" />
+      <span class="logo__naam">{bedrijf.naam}</span>
+    </a>
+
+    <nav class="hoofdnav" aria-label="Hoofdnavigatie">
+      <ul>
+        {navigatie.map((item) => (
+          <li>
+            <a
+              href={pad(item.url)}
+              aria-current={huidigPad === item.url || huidigPad.startsWith(item.url + '/') ? 'page' : undefined}
+            >{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="knop knop--primair site-header__bel" href={`tel:${bedrijf.telefoonLink}`}>
+      {bedrijf.telefoon}
+    </a>
+
+    <button
+      class="hamburger"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobiel-menu"
+      aria-label="Menu"
+      data-menu-knop
+    >
+      <span class="hamburger__lijnen" aria-hidden="true"></span>
+      <span data-menu-label>{labels.menuOpenen}</span>
+    </button>
+  </div>
+
+  <!-- Mobiel menu: belangrijkste acties bovenaan -->
+  <div class="mobiel-menu" id="mobiel-menu" hidden>
+    <div class="container">
+      <div class="mobiel-menu__acties">
+        <a class="knop knop--primair" href={pad('/contact')}>{labels.offerteAanvragen}</a>
+        <a class="knop knop--omlijnd" href={`tel:${bedrijf.telefoonLink}`}>{labels.belDirect}: {bedrijf.telefoon}</a>
+        <a class="knop knop--omlijnd" href={pad('/werken-bij')}>Werken als beveiliger</a>
+      </div>
+      <nav aria-label="Mobiele navigatie">
+        <ul class="mobiel-menu__lijst">
+          {navigatie.map((item) => (
+            <li><a href={pad(item.url)}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { labels } from '../content';
+  const knop = document.querySelector<HTMLButtonElement>('[data-menu-knop]');
+  const menu = document.getElementById('mobiel-menu');
+  const label = document.querySelector('[data-menu-label]');
+  knop?.addEventListener('click', () => {
+    const open = knop.getAttribute('aria-expanded') === 'true';
+    knop.setAttribute('aria-expanded', String(!open));
+    if (menu) menu.hidden = open;
+    if (label) label.textContent = open ? labels.menuOpenen : labels.menuSluiten;
+    document.documentElement.classList.toggle('menu-open', !open);
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--kleur-nacht);
+    color: var(--kleur-licht);
+    border-bottom: 1px solid var(--kleur-lijn-donker);
+  }
+  .site-header__binnen {
+    display: flex;
+    align-items: center;
+    gap: var(--ruimte-m);
+    min-height: 4.25rem;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-stretch: var(--font-display-stretch);
+    font-weight: var(--font-display-gewicht);
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .logo img { flex-shrink: 0; }
+  .logo__naam { white-space: nowrap; }
+  @media (max-width: 28rem) {
+    .logo { font-size: 0.8rem; gap: 0.45rem; }
+    .logo img { width: 40px; height: 30px; }
+    .hamburger [data-menu-label] { display: none; }
+    .hamburger { padding: 0.5rem 0.85rem; }
+  }
+  .hoofdnav { margin-left: auto; }
+  .hoofdnav ul {
+    display: flex;
+    gap: clamp(0.25rem, 1vw, 1rem);
+    list-style: none;
+    padding: 0;
+  }
+  .hoofdnav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.4rem 0.65rem;
+    white-space: nowrap;
+    text-decoration: none;
+    font-size: var(--tekst-s);
+    font-weight: var(--font-body-gewicht-vet);
+    color: var(--kleur-licht-zacht);
+    border-bottom: 2px solid transparent;
+    transition: color var(--overgang-snel);
+  }
+  .hoofdnav a:hover { color: var(--kleur-licht); }
+  .hoofdnav a[aria-current='page'] {
+    color: var(--kleur-licht);
+    border-bottom-color: var(--kleur-accent);
+  }
+  .site-header__bel { white-space: nowrap; }
+
+  .hamburger {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    margin-left: auto;
+    padding: 0.5rem 0.75rem;
+    background: none;
+    border: 1px solid var(--kleur-lijn-donker);
+    border-radius: var(--radius-s);
+    color: var(--kleur-licht);
+    font: inherit;
+    font-size: var(--tekst-s);
+    font-weight: var(--font-body-gewicht-vet);
+    cursor: pointer;
+  }
+  .hamburger__lijnen,
+  .hamburger__lijnen::before,
+  .hamburger__lijnen::after {
+    display: block;
+    width: 1.2rem;
+    height: 2px;
+    background: currentColor;
+  }
+  .hamburger__lijnen { position: relative; }
+  .hamburger__lijnen::before,
+  .hamburger__lijnen::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+  .hamburger__lijnen::before { top: -6px; }
+  .hamburger__lijnen::after { top: 6px; }
+
+  .mobiel-menu {
+    background: var(--kleur-nacht-diep);
+    border-top: 1px solid var(--kleur-lijn-donker);
+    padding-block: var(--ruimte-l);
+  }
+  .mobiel-menu__acties {
+    display: grid;
+    gap: var(--ruimte-s);
+    margin-bottom: var(--ruimte-l);
+  }
+  .mobiel-menu__lijst {
+    list-style: none;
+    padding: 0;
+    display: grid;
+  }
+  .mobiel-menu__lijst a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    text-decoration: none;
+    font-weight: var(--font-body-gewicht-vet);
+    color: var(--kleur-licht);
+    border-bottom: 1px solid var(--kleur-lijn-donker);
+  }
+
+  @media (max-width: 75rem) {
+    .hoofdnav, .site-header__bel { display: none; }
+    .hamburger { display: inline-flex; }
+  }
+</style>

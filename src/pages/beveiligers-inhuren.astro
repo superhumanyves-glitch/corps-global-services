@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaSection from '../components/CtaSection.astro';
+import Faq from '../components/Faq.astro';
+import PlaceholderImage from '../components/PlaceholderImage.astro';
+import { detachering } from '../content';
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: detachering.faq.map((item) => ({
+    '@type': 'Question',
+    name: item.vraag,
+    acceptedAnswer: { '@type': 'Answer', text: item.antwoord },
+  })),
+};
+---
+
+<Base title={detachering.seoTitel} description={detachering.seoOmschrijving} jsonLd={[faqJsonLd]}>
+  <Breadcrumbs pad={[{ label: 'Beveiligers inhuren' }]} />
+
+  <section class="sectie sectie--boven">
+    <div class="container inhuur-grid">
+      <div>
+        <span class="reflectie" aria-hidden="true"></span>
+        <h1>{detachering.kop}</h1>
+        <p class="inhuur-intro">{detachering.intro}</p>
+      </div>
+      <PlaceholderImage label={detachering.fotoLabel} ratio="4 / 3" />
+    </div>
+  </section>
+
+  <section class="sectie sectie--vlak" aria-labelledby="voordelen-kop">
+    <div class="container">
+      <h2 id="voordelen-kop" class="blok-kop">{detachering.voordelenKop}</h2>
+      <ul class="vinklijst">
+        {detachering.voordelen.map((v) => (
+          <li>{v}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 stappen: dit is een echte volgorde, daarom genummerd -->
+  <section class="sectie sectie--donker" aria-labelledby="stappen-kop">
+    <div class="container">
+      <div class="sectie-kop">
+        <span class="reflectie" aria-hidden="true"></span>
+        <h2 id="stappen-kop">{detachering.stappenKop}</h2>
+      </div>
+      <ol class="stappen">
+        {detachering.stappen.map((stap, i) => (
+          <li class="stap reveal">
+            <span class="stap__nummer" aria-hidden="true">{i + 1}</span>
+            <h3>{stap.titel}</h3>
+            <p>{stap.tekst}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <Faq items={detachering.faq} />
+
+  <CtaSection
+    kop={detachering.ctaKop}
+    tekst={detachering.ctaTekst}
+    knopTekst={detachering.cta}
+    knopUrl={detachering.ctaUrl}
+  />
+</Base>
+
+<style>
+  .sectie--boven { padding-top: var(--ruimte-l); }
+  .inhuur-grid {
+    display: grid;
+    gap: var(--ruimte-xl);
+    align-items: start;
+  }
+  @media (min-width: 56rem) {
+    .inhuur-grid { grid-template-columns: 1.2fr 1fr; }
+  }
+  .inhuur-intro {
+    margin-top: var(--ruimte-m);
+    font-size: var(--tekst-l);
+    color: var(--kleur-inkt-zacht);
+  }
+  .blok-kop { margin-bottom: var(--ruimte-l); }
+
+  .stappen {
+    display: grid;
+    gap: var(--ruimte-l);
+    list-style: none;
+    padding: 0;
+    counter-reset: stap;
+  }
+  @media (min-width: 48rem) {
+    .stappen { grid-template-columns: repeat(3, 1fr); }
+  }
+  .stap__nummer {
+    display: inline-grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: var(--ruimte-m);
+    border: 2px solid var(--kleur-accent);
+    border-radius: var(--radius-s);
+    font-family: var(--font-display);
+    font-stretch: var(--font-display-stretch);
+    font-weight: var(--font-display-gewicht);
+    font-size: var(--tekst-xl);
+    color: var(--kleur-accent);
+  }
+  .stap h3 { font-size: var(--tekst-l); margin-bottom: var(--ruimte-xs); }
+  .stap p { color: var(--kleur-licht-zacht); font-size: var(--tekst-s); }
+</style>

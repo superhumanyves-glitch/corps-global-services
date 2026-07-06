@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import { dienstenPagina, diensten, labels } from '../../content';
+import { pad } from '../../paden';
+---
+
+<Base title={dienstenPagina.seoTitel} description={dienstenPagina.seoOmschrijving}>
+  <Breadcrumbs pad={[{ label: 'Diensten' }]} />
+
+  <section class="sectie sectie--boven">
+    <div class="container">
+      <div class="sectie-kop">
+        <span class="reflectie" aria-hidden="true"></span>
+        <h1>{dienstenPagina.kop}</h1>
+        <p>{dienstenPagina.intro}</p>
+      </div>
+      <ul class="kaarten">
+        {diensten.map((d) => (
+          <li class="kaart reveal">
+            <h2>{d.naam}</h2>
+            <p>{d.kaartTekst}</p>
+            <a href={pad(`/diensten/${d.slug}`)}>{labels.meerOver} {d.naam.toLowerCase()} →</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaSection />
+</Base>
+
+<style>
+  .sectie--boven { padding-top: var(--ruimte-l); }
+</style>

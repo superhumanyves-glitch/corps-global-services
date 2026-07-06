@@ -1,0 +1,55 @@
+---
+/**
+ * Afsluitende call-to-action onderaan pagina's:
+ * offerte aanvragen of direct bellen.
+ */
+import { bedrijf, labels } from '../content';
+import { pad } from '../paden';
+
+interface Props {
+  kop?: string;
+  tekst?: string;
+  knopTekst?: string;
+  knopUrl?: string;
+}
+const {
+  kop = labels.ctaBalkKop,
+  tekst = labels.ctaBalkTekst,
+  knopTekst = labels.offerteAanvragen,
+  knopUrl = '/contact',
+} = Astro.props;
+---
+
+<section class="sectie sectie--donker cta-sectie">
+  <div class="container cta-sectie__binnen">
+    <div>
+      <span class="reflectie" aria-hidden="true"></span>
+      <h2>{kop}</h2>
+      <p>{tekst}</p>
+    </div>
+    <div class="cta-sectie__knoppen">
+      <a class="knop knop--primair" href={pad(knopUrl)}>{knopTekst}</a>
+      <a class="knop knop--omlijnd" href={`tel:${bedrijf.telefoonLink}`}>
+        {labels.belDirect}: {bedrijf.telefoon}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-sectie__binnen {
+    display: grid;
+    gap: var(--ruimte-l);
+    align-items: center;
+  }
+  .cta-sectie p { margin-top: var(--ruimte-s); color: var(--kleur-licht-zacht); }
+  .cta-sectie__knoppen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ruimte-s);
+  }
+  @media (min-width: 48rem) {
+    .cta-sectie__binnen { grid-template-columns: 1.4fr 1fr; }
+    .cta-sectie__knoppen { justify-content: flex-end; }
+  }
+</style>

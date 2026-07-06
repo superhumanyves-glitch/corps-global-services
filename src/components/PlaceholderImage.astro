@@ -1,0 +1,17 @@
+---
+/**
+ * Neutraal grijs blok op de plek waar later een echte foto komt.
+ * Het label vertelt precies welke foto er nodig is.
+ * Vaste aspect-ratio → geen layout-verschuiving (CLS 0) bij vervangen.
+ */
+interface Props {
+  label: string;
+  /** breedte/hoogte-verhouding, bijv. "4 / 3" of "16 / 9" */
+  ratio?: string;
+}
+const { label, ratio = '4 / 3' } = Astro.props;
+---
+
+<div class="foto-placeholder" style={`aspect-ratio: ${ratio};`} role="img" aria-label={label}>
+  <span>{label}</span>
+</div>

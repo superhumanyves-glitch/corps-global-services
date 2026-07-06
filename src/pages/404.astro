@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { labels, bedrijf } from '../content';
+import { pad } from '../paden';
+---
+
+<Base title="Pagina niet gevonden | Corps Global Services" description="Deze pagina bestaat niet (meer). Ga terug naar de homepage of bel ons direct.">
+  <section class="sectie">
+    <div class="container nietgevonden">
+      <span class="reflectie" aria-hidden="true"></span>
+      <h1>Pagina niet gevonden</h1>
+      <p>Deze pagina bestaat niet (meer). Ga terug naar de homepage, of bel ons — dan helpen we u direct verder.</p>
+      <div class="nietgevonden__knoppen">
+        <a class="knop knop--primair" href={pad('/')}>Naar de homepage</a>
+        <a class="knop knop--omlijnd-licht" href={`tel:${bedrijf.telefoonLink}`}>{labels.belDirect}: {bedrijf.telefoon}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nietgevonden { max-width: 40rem; }
+  .nietgevonden p { margin-top: var(--ruimte-m); color: var(--kleur-inkt-zacht); }
+  .nietgevonden__knoppen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ruimte-s);
+    margin-top: var(--ruimte-l);
+  }
+</style>
